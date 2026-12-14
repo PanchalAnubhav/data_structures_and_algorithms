@@ -30,7 +30,7 @@ int main(){
         l++;
         r--;
     }
-    cout << "\n The elements of the vector after reversing are: ";
+    cout << "\n  The elements of the vector after reversing are: ";
     for (auto it : v){
         cout << it << "\t";
     }
