@@ -14,7 +14,8 @@ void Vectors_of_pairs(){
 
     vector <pair<int,int> > v;
     v.push_back({1,2});
-    v.emplace_back(3,4);     // emplace_back is more efficient than push_back as it constructs the pair in place
+    v.emplace_back(3,4);     
+    // emplace_back is more efficient than push_back as it constructs the pair in place
 
     for (int i = 0 ; i < v.size() ; i++) {
         cout << v[i].first << " " << v[i].second << endl;
