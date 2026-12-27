@@ -13,8 +13,56 @@ int brute_force(vector<int> &arr1, vector<int> &arr2, int n1, int n2){
     for(int i=0; i<temp.size(); i++){
         cout << temp[i] << " ";
     }
+    cout << '\n';
     return 0;
 }
+
+
+int optimized(vector<int> &arr1, vector<int> &arr2, int n1, int n2){
+    vector<int> unionArr;
+    int i=0, j=0;
+    while(i<n1 && j<n2){
+        if(arr1[i] < arr2[j]){
+            if(unionArr.empty() || unionArr.back() != arr1[i]){
+                unionArr.push_back(arr1[i]);
+            }
+            i++;
+        }
+        else if(arr1[i] > arr2[j]){
+            if(unionArr.empty() || unionArr.back() != arr2[j]){
+                unionArr.push_back(arr2[j]);
+            }
+            j++;
+        }
+        else{
+            if(unionArr.empty() || unionArr.back() != arr1[i]){
+                unionArr.push_back(arr1[i]);
+            }
+            i++;
+            j++;
+        }
+    }
+    while(i<n1){
+            if(unionArr.empty() || unionArr.back() != arr1[i]){
+                unionArr.push_back(arr1[i]);
+            }
+            i++;
+    }
+    while(j<n2){
+        if(unionArr.empty() || unionArr.back() != arr2[j]){
+            unionArr.push_back(arr2[j]);
+        }
+        j++;
+    }
+    for(int i=0; i<unionArr.size(); i++){
+        cout << unionArr[i] << " ";
+    }
+    cout << '\n';
+    return 0;
+}
+
+
+
 
 int main(){
     int n1, n2;
@@ -27,5 +75,7 @@ int main(){
         cin >> arr2[i];
     }
     brute_force(arr1, arr2, n1, n2);
+
+    optimized(arr1, arr2, n1, n2);
     return 0;
 }
